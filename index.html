@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kiran Nexus lead management demo" />
+  <title>Kiran Nexus — Lead Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">KN</div><div><strong>Kiran Nexus</strong><span>Lead Management</span></div></div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-item" data-view="leads"><span>◇</span> Leads <b>24</b></button>
+        <button class="nav-item" data-view="pipeline"><span>▥</span> Pipeline</button>
+        <button class="nav-item" data-view="inbox"><span>◉</span> WhatsApp Inbox <i>3</i></button>
+        <button class="nav-item" data-view="followups"><span>◷</span> Follow-ups <i>5</i></button>
+        <button class="nav-item" data-view="reports"><span>▤</span> Reports</button>
+      </nav>
+      <div class="nav-label">MANAGEMENT</div>
+      <nav>
+        <button class="nav-item" data-view="team"><span>♙</span> Team</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-card"><span class="live-dot"></span><div><strong>Demo environment</strong><small>Sample data · Local mode</small></div></div>
+      <div class="profile"><div class="avatar">RK</div><div><strong>Ravi Kumar</strong><small>Owner / Admin</small></div><button>•••</button></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn">☰</button>
+        <div class="search"><span>⌕</span><input id="globalSearch" placeholder="Search leads, contacts or messages..." /></div>
+        <div class="top-actions"><button class="icon-btn" id="notificationBtn">♢<i></i></button><button class="primary-btn" id="newLeadBtn">＋ New lead</button></div>
+      </header>
+      <div id="appContent"></div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="leadModal" aria-hidden="true">
+    <form class="modal" id="leadForm">
+      <div class="modal-head"><div><span class="eyebrow">QUICK CREATE</span><h2>Add a new lead</h2></div><button type="button" class="close-btn" data-close>×</button></div>
+      <div class="form-grid">
+        <label>Contact name<input name="name" required placeholder="e.g. Priya Sharma" /></label>
+        <label>Phone number<input name="phone" required placeholder="+91 98765 43210" /></label>
+        <label>Lead category<select name="category"><option>Software Sales</option><option>Hiring</option><option>Marketing</option><option>General</option></select></label>
+        <label>Source<select name="source"><option>WhatsApp</option><option>Click-to-WhatsApp Ad</option><option>Website</option><option>Referral</option><option>Walk-in</option></select></label>
+        <label>Product / Vacancy<input name="product" placeholder="Product or job role" /></label>
+        <label>Assign to<select name="owner"><option>Arjun Mehta</option><option>Neha Kapoor</option><option>Vikram Singh</option><option>Unassigned</option></select></label>
+        <label class="full">Notes<textarea name="notes" placeholder="Add context for the team..."></textarea></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancel</button><button class="primary-btn" type="submit">Create lead</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast"><span>✓</span><div><strong>Done</strong><small id="toastMessage">Changes saved successfully.</small></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
