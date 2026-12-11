@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="enhanced.css" />
 </head>
 <body>
   <div class="app-shell">
@@ -21,11 +22,13 @@
         <button class="nav-item" data-view="inbox"><span>◉</span> WhatsApp Inbox <i>3</i></button>
         <button class="nav-item" data-view="followups"><span>◷</span> Follow-ups <i>5</i></button>
         <button class="nav-item" data-view="reports"><span>▤</span> Reports</button>
+        <button class="nav-item" data-view="contacts"><span>◎</span> Contacts</button>
       </nav>
       <div class="nav-label">MANAGEMENT</div>
       <nav>
         <button class="nav-item" data-view="team"><span>♙</span> Team</button>
         <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+        <button class="nav-item admin-only" data-view="trash"><span>♲</span> Deleted leads</button>
       </nav>
       <div class="sidebar-card"><span class="live-dot"></span><div><strong>Demo environment</strong><small>Sample data · Local mode</small></div></div>
       <div class="profile"><div class="avatar">RK</div><div><strong>Ravi Kumar</strong><small>Owner / Admin</small></div><button>•••</button></div>
@@ -51,12 +54,33 @@
         <label>Source<select name="source"><option>WhatsApp</option><option>Click-to-WhatsApp Ad</option><option>Website</option><option>Referral</option><option>Walk-in</option></select></label>
         <label>Product / Vacancy<input name="product" placeholder="Product or job role" /></label>
         <label>Assign to<select name="owner"><option>Arjun Mehta</option><option>Neha Kapoor</option><option>Vikram Singh</option><option>Unassigned</option></select></label>
+        <label>Division<select name="division"><option>Auto route</option><option>Hospitality</option><option>Corporate</option><option>Education</option><option>Retail & Distribution</option><option>Agriculture</option><option>Fitness</option><option>Healthcare</option></select></label>
+        <label>Campaign<input name="campaign" placeholder="Campaign or referral name" /></label>
+        <label>Estimated value<input name="value" type="number" min="0" placeholder="₹ 0" /></label>
+        <label>Next follow-up<input name="followup" type="datetime-local" /></label>
         <label class="full">Notes<textarea name="notes" placeholder="Add context for the team..."></textarea></label>
       </div>
       <div class="modal-actions"><button type="button" class="secondary-btn" data-close>Cancel</button><button class="primary-btn" type="submit">Create lead</button></div>
     </form>
   </div>
   <div class="toast" id="toast"><span>✓</span><div><strong>Done</strong><small id="toastMessage">Changes saved successfully.</small></div></div>
+  <div class="login-screen" id="loginScreen">
+    <div class="login-brand"><div class="brand-mark">KN</div><div><strong>Kiran Nexus</strong><span>Lead Management System</span></div></div>
+    <div class="login-card">
+      <span class="eyebrow">INTERACTIVE DEMO</span><h1>Welcome back</h1>
+      <p>Select a staff role to explore its dashboard, permissions and workflow.</p>
+      <div class="role-options" id="roleOptions">
+        <button data-role="admin"><b>RK</b><span><strong>Ravi Kumar</strong><small>Owner / Admin · Full access</small></span><i>✓</i></button>
+        <button data-role="manager"><b>AM</b><span><strong>Arjun Mehta</strong><small>BDM / Manager · Sales team</small></span><i>✓</i></button>
+        <button data-role="hr"><b>NK</b><span><strong>Neha Kapoor</strong><small>HR / Recruiter · Hiring leads</small></span><i>✓</i></button>
+        <button data-role="sales"><b>VS</b><span><strong>Vikram Singh</strong><small>Sales Executive · Assigned leads</small></span><i>✓</i></button>
+      </div>
+      <button class="primary-btn login-btn" id="demoLoginBtn" disabled>Enter demo workspace</button>
+      <small class="login-note">No password is required. Data is stored only in this browser.</small>
+    </div>
+  </div>
+  <div class="modal-backdrop detail-backdrop" id="detailModal" aria-hidden="true"><div class="lead-detail-modal" id="leadDetailContent"></div></div>
   <script src="app.js"></script>
+  <script src="enhanced.js"></script>
 </body>
 </html>
